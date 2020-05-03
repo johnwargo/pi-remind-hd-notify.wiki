@@ -7,7 +7,7 @@ There are multiple versions of this project:
 + [Pi Remind HD](https://github.com/johnwargo/pi-remind-hd) - For this version of the project, I upgraded to the Pimoroni Unicorn HAT HD which upgraded the LED matrix to a 64x64 grid of LEDs and enabled me to display the appointment subject during a notification (it scrolls by on the matrix)
 + Pi Remind HD Notify (this project) - For this version of the project, I completely refactored the code, separating the Unicorn HAT and Google Calendar code to separate libraries. I also pulled all the configuration settings (but one) to an external file so you can configure the app's behavior without modifying the code (you're welcome).
 
-![Remote Notify Prototype](https://github.com/johnwargo/pi-remind-hd-notify/screenshots/remote-notify-prototype.png)
+![Remote Notify Prototype](https://github.com/johnwargo/pi-remind-hd-notify/blob/master/screenshots/remote-notify-prototype.png)
 
 
 
