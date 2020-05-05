@@ -16,10 +16,11 @@ With either approach, validate that you now have a file in the `pi-remind-hd-not
 
 ```json
 {
-  "access_token": "",
+  "access_token": "YOUR_PARTICLE_ACCESS_TOKEN",
   "busy_only": false,
-  "device_id": "",
+  "device_id": "YOUR_PARTICLE_DEVICE_ID",
   "debug_mode": false,
+  "display_meeting_summary": true,
   "reminder_only": false,
   "use_reboot_counter": true,
   "reboot_counter_limit": 10,
@@ -36,6 +37,7 @@ You can leave the file as is if you want, I tried to preload it with the most co
 * [`busy_only`](#busy_only)
 * [`device_id`](#device_id)
 * [`debug_mode`](#debug_mode)
+* [`display_meeting_summary`](#display_meeting_summary),
 * [`reminder_only`](#reminder_only)
 * [`use_reboot_counter`](#use_reboot_counter)
 * [`reboot_counter_limit`](#reboot_counter_limit)
@@ -49,6 +51,10 @@ You can leave the file as is if you want, I tried to preload it with the most co
 Chislic beef turkey, biltong ham venison brisket beef ribs picanha alcatra leberkas shank jerky. Ribeye tongue pork bacon buffalo salami biltong doner pancetta, beef ribs pork chop turkey chuck t-bone. T-bone kielbasa beef sausage fatback. Spare ribs porchetta swine jowl alcatra turkey. Beef ribs tenderloin landjaeger meatloaf, ham beef ribeye sausage bresaola spare ribs buffalo alcatra chislic turkey.
 
 ### `busy_only`
+
+Chislic beef turkey, biltong ham venison brisket beef ribs picanha alcatra leberkas shank jerky. Ribeye tongue pork bacon buffalo salami biltong doner pancetta, beef ribs pork chop turkey chuck t-bone. T-bone kielbasa beef sausage fatback. Spare ribs porchetta swine jowl alcatra turkey. Beef ribs tenderloin landjaeger meatloaf, ham beef ribeye sausage bresaola spare ribs buffalo alcatra chislic turkey.
+
+### `display_meeting_summary`
 
 Chislic beef turkey, biltong ham venison brisket beef ribs picanha alcatra leberkas shank jerky. Ribeye tongue pork bacon buffalo salami biltong doner pancetta, beef ribs pork chop turkey chuck t-bone. T-bone kielbasa beef sausage fatback. Spare ribs porchetta swine jowl alcatra turkey. Beef ribs tenderloin landjaeger meatloaf, ham beef ribeye sausage bresaola spare ribs buffalo alcatra chislic turkey.
 
@@ -66,7 +72,7 @@ Chislic beef turkey, biltong ham venison brisket beef ribs picanha alcatra leber
   "access_token": "",
    "device_id": "",
 }
-
+```
 
 ### `use_remote_notify`
 
