@@ -1,4 +1,4 @@
-In earlier versions of this project, all configuration settings for the project were defined as constants at the top of the `remind.py` file. What this meant to users was that if I released an update to the prject source, any setting changes you made would be overwritten by the software update. That's not nice, is it?
+In earlier versions of this project, all configuration settings for the project were defined as constants at the top of the `remind.py` file. What this meant to users was that if I released an update to the project source, any setting changes you made would be overwritten by the software update. That's not nice, is it?
 
 For this version, I extracted all of the user-settable settings from the `remind.py` file (and added a few new ones) to the project's `config.json` file. That file doesn't exist right now because to include it in the project would simply create the same overwriting issue described in the previous paragraph. Instead, I included a files called `config.rename` that contains all the settings; to use it, you must use that file as a starting point for your settings for this project. You could rename the file to the required file name, but then you'd lose the original settings to use as a reference later. Instead, lets make a copy of the source file, then modify the copy. There's two ways to do this, you can use the graphical File Manger or commands typed in a terminal window.
 
@@ -219,19 +219,54 @@ When you enable working hours, you must also tell Pi Remind when work hours end 
 
 ## Diagnostics & Troubleshooting
 
-Chislic beef turkey, biltong ham venison brisket beef ribs picanha alcatra leberkas shank jerky. Ribeye tongue pork bacon buffalo salami biltong doner pancetta, beef ribs pork chop turkey chuck t-bone. T-bone kielbasa beef sausage fatback. Spare ribs porchetta swine jowl alcatra turkey. Beef ribs tenderloin landjaeger meatloaf, ham beef ribeye sausage bresaola spare ribs buffalo alcatra chislic turkey.
+With computer software and hardware, things don't always go as planned. To help you (and me) troubleshoot problems with the application, I added some additional configuration settings.
 
 ### `debug_mode`
 
-debug is cool because it outputs everything the app is doing
-Since the Google Calendar uses it as well, you get output from that library as well
+Enabling debug mode turns on additional output from the application. Most any time the application does anything or makes a decision, I've added code to write information about the event to the console but only when debug mode is enabled. 
 
-Chislic beef turkey, biltong ham venison brisket beef ribs picanha alcatra leberkas shank jerky. Ribeye tongue pork bacon buffalo salami biltong doner pancetta, beef ribs pork chop turkey chuck t-bone. T-bone kielbasa beef sausage fatback. Spare ribs porchetta swine jowl alcatra turkey. Beef ribs tenderloin landjaeger meatloaf, ham beef ribeye sausage bresaola spare ribs buffalo alcatra chislic turkey.
+To enable debug mode, use the following:
+
+```json
+"debug_mode": true,
+```
+
+And, unsurprisingly, to disable debug mode, use the following:
+
+```json
+"debug_mode": false,
+```
+
+You can turn this on and let it run all the time if you want, it doesn't impact performance much. 
+
+One of the side benefits of enabling this is that the Google Calendar Python libraries use the same logging module, so when you enable debug mode, you'll see additional output from the Google Calendar libraries as well. 
 
 ### `use_reboot_counter`
 
-Chislic beef turkey, biltong ham venison brisket beef ribs picanha alcatra leberkas shank jerky. Ribeye tongue pork bacon buffalo salami biltong doner pancetta, beef ribs pork chop turkey chuck t-bone. T-bone kielbasa beef sausage fatback. Spare ribs porchetta swine jowl alcatra turkey. Beef ribs tenderloin landjaeger meatloaf, ham beef ribeye sausage bresaola spare ribs buffalo alcatra chislic turkey.
+My house has inconsistent power, so from time to time we have a little power hiccup and the Raspberry Pi loses it's network connection. It should reconnect when everything returns to normal, but that doesn't always happen. To help me (and you) in these situations, I added a counter you can use to force the Pi device to reboot itself after a while. Let me show you how it works.
+
+First, enable the reboot counter by setting the following configuration option:
+
+```json
+"use_reboot_counter": true,
+```
+
+With that setting in place, any time the application fails to connect to the Google Calendar, it increments an internal counter. Once that counter reaches a limit (defined in `reboot_counter_limit` described below), the device reboots and hopefully reconnects to the network.
+
+To disable the reboot counter, use:
+
+```json
+"use_reboot_counter": false,
+```
 
 ### `reboot_counter_limit`
 
-Chislic beef turkey, biltong ham venison brisket beef ribs picanha alcatra leberkas shank jerky. Ribeye tongue pork bacon buffalo salami biltong doner pancetta, beef ribs pork chop turkey chuck t-bone. T-bone kielbasa beef sausage fatback. Spare ribs porchetta swine jowl alcatra turkey. Beef ribs tenderloin landjaeger meatloaf, ham beef ribeye sausage bresaola spare ribs buffalo alcatra chislic turkey.
+The reboot counter limit tells the Pi Remind application how many times to retry the Google Calendar connection before rebooting the device.  The limit is set to 10 by default as shown below:
+
+```json
+"reboot_counter_limit": 10,
+```
+
+With this in place, the device will try 10 times to connect to Google Calendar before rebooting.  You can increase or decrease that limit as needed for your environment, but 10 seems like a good number to me. 
+
+Pi Remind checks a user's Google Calendar every minute, so a reboot counter limit of 10 means the device will attempt to reconnect for 10 minutes before rebooting the Raspberry Pi.
