@@ -102,21 +102,44 @@ If you want to be reminded only for appointments that have a reminder set, confi
 
 ## Remote Notify Settings
 
-Chislic beef turkey, biltong ham venison brisket beef ribs picanha alcatra leberkas shank jerky. Ribeye tongue pork bacon buffalo salami biltong doner pancetta, beef ribs pork chop turkey chuck t-bone. T-bone kielbasa beef sausage fatback. Spare ribs porchetta swine jowl alcatra turkey. Beef ribs tenderloin landjaeger meatloaf, ham beef ribeye sausage bresaola spare ribs buffalo alcatra chislic turkey.
+The biggest change for this version of the Pi Remind project comes from enabling support for the Remote Notify device from [Fumbly Stuff](https://fumblystuff.com). 
+
+The microcontroller in Remote Notify is a [Particle Photon](https://www.particle.io/), an Arduino-compatible device that includes a cloud service that enables applications like the Pi Remind to remotely execute code on the device. In this case, that code sets the color for an illuminated LED on the device - Red for busy, Yellow for Tentative, and Green for free.
+
+The settings described in this section describe how to configure Pi Remind to work with the device.
+
+> **Note:** As I write this, the Remote Notify device is still under development. Check the company web site for availability. 
 
 ```json
 {
   "use_remote_notify": true,
   "access_token": "",
-   "device_id": "",
+  "device_id": "",
+  "use_working_hours": true,
+  "work_start": "8:00",
+  "work_end": "17:30"
 }
 ```
 
 ### `use_remote_notify`
 
-Chislic beef turkey, biltong ham venison brisket beef ribs picanha alcatra leberkas shank jerky. Ribeye tongue pork bacon buffalo salami biltong doner pancetta, beef ribs pork chop turkey chuck t-bone. T-bone kielbasa beef sausage fatback. Spare ribs porchetta swine jowl alcatra turkey. Beef ribs tenderloin landjaeger meatloaf, ham beef ribeye sausage bresaola spare ribs buffalo alcatra chislic turkey.
+By default, Pi Remind disables support for Remote Notify using the following setting:
+
+```json
+"use_remote_notify": false,
+```
+
+When you have a Remote Notify device configured and operational on your local Wi-Fi network, enable it in Pi Remind using the following setting:
+
+```json
+"use_remote_notify": true,
+```
+
+Pi Remind requires a couple of settings in order to be able to communicate with the Particle Cloud service: `access_token` and `device_id`. Enabling Remote Notify support doesn't complete the configuration.
 
 ### `access_token`
+
+
 
 Chislic beef turkey, biltong ham venison brisket beef ribs picanha alcatra leberkas shank jerky. Ribeye tongue pork bacon buffalo salami biltong doner pancetta, beef ribs pork chop turkey chuck t-bone. T-bone kielbasa beef sausage fatback. Spare ribs porchetta swine jowl alcatra turkey. Beef ribs tenderloin landjaeger meatloaf, ham beef ribeye sausage bresaola spare ribs buffalo alcatra chislic turkey.
 
