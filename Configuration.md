@@ -70,11 +70,35 @@ If you have appointments you've marked as **Free** but you want reminded of them
 
 ### `display_meeting_summary`
 
-Chislic beef turkey, biltong ham venison brisket beef ribs picanha alcatra leberkas shank jerky. Ribeye tongue pork bacon buffalo salami biltong doner pancetta, beef ribs pork chop turkey chuck t-bone. T-bone kielbasa beef sausage fatback. Spare ribs porchetta swine jowl alcatra turkey. Beef ribs tenderloin landjaeger meatloaf, ham beef ribeye sausage bresaola spare ribs buffalo alcatra chislic turkey.
+This setting controls whether Pi Remind displays the upcoming meeting summaries on the display during a notification. By default, Pi Remind displays the subject of every appointment when reminding you:
+
+```json
+"display_meeting_summary": true,
+```
+
+If you have confidential appointments and don't want nearby eyes seeing who you're meeting next, or what you're meeting about, disable the feature using the following:
+
+```json
+"display_meeting_summary": false,
+```
+
+With this configuration, Pi Remind will use the LEDs to flash a reminder for upcoming appointments, but won't display meeting subjects.
 
 ### `reminder_only`
 
-Chislic beef turkey, biltong ham venison brisket beef ribs picanha alcatra leberkas shank jerky. Ribeye tongue pork bacon buffalo salami biltong doner pancetta, beef ribs pork chop turkey chuck t-bone. T-bone kielbasa beef sausage fatback. Spare ribs porchetta swine jowl alcatra turkey. Beef ribs tenderloin landjaeger meatloaf, ham beef ribeye sausage bresaola spare ribs buffalo alcatra chislic turkey.
+Another way some people manage their calendars is to set reminders for appointments they want to attend, and no reminder for unimportant or tentative meetings.  By default, Pi Remind notifies you of all appointments through this configuration setting:
+
+```json
+"reminder_only": false,
+```
+
+If you want to be reminded only for appointments that have a reminder set, configure Pi Remind using the following:
+
+```json
+"reminder_only": true,
+```
+
+> **Note:** Pi Remind ignores the reminder time, so no matter when you have a reminder set, Pi Remind will notify you of upcoming appointments  starting 10 minutes before the scheduled start.  Fixing this is planned for some future release of Pi Remind.
 
 ## Remote Notify Settings
 
