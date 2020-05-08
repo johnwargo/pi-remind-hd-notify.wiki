@@ -48,11 +48,25 @@ You can leave the file as is if you want, I tried to preload it with the most co
 
 ## Calendar  Settings
 
-Chislic beef turkey, biltong ham venison brisket beef ribs picanha alcatra leberkas shank jerky. Ribeye tongue pork bacon buffalo salami biltong doner pancetta, beef ribs pork chop turkey chuck t-bone. T-bone kielbasa beef sausage fatback. Spare ribs porchetta swine jowl alcatra turkey. Beef ribs tenderloin landjaeger meatloaf, ham beef ribeye sausage bresaola spare ribs buffalo alcatra chislic turkey.
+The configuration settings described in this section control how Pi Remind interacts with your calendar and how it displays calendar information on the Pi Remind display.
 
 ### `busy_only`
 
-Chislic beef turkey, biltong ham venison brisket beef ribs picanha alcatra leberkas shank jerky. Ribeye tongue pork bacon buffalo salami biltong doner pancetta, beef ribs pork chop turkey chuck t-bone. T-bone kielbasa beef sausage fatback. Spare ribs porchetta swine jowl alcatra turkey. Beef ribs tenderloin landjaeger meatloaf, ham beef ribeye sausage bresaola spare ribs buffalo alcatra chislic turkey.
+Google Calendar supports two appointment status states: **Busy** or **Free**. If you only want to be notified of appointments that you've marked as **Busy**, set the value for `busy_only` to `true`:
+
+```json
+"busy_only": true,
+```
+
+If you have appointments you've marked as **Free** but you want reminded of them, set `busy_status` to `false`.
+
+```json
+"busy_only": false,
+```
+
+**How I use this:** If I know I'm not planning on attending a meeting, I decline the meeting so it doesn't even show up on my calendar. If I plan on attending the meeting, I Accept it and leave the status as **Busy**. For meetings I'm not sure I'm attending, I'll set the meeting status to **Free** then disable `busy_status` (set it to `false`) so Pi Remind notifies me of all appointments.
+
+> **Note:** Pi Remind automatically ignores all day meetings, so it only sees meetings that have start and end times.
 
 ### `display_meeting_summary`
 
