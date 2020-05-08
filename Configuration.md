@@ -31,7 +31,11 @@ With either approach, validate that you now have a file in the `pi-remind-hd-not
 }
 ```
 
-You can leave the file as is if you want, I tried to preload it with the most common options. The remaining sections describe each of the configuration options in detail; the following list provides links to each section:
+You can leave the file as is if you want, I tried to preload it with the most common options. 
+
+> **Note:** On startup, the Pi Remind app validates that the config file contains all of the configuration properties shown above, so please don't remove any from the file.
+
+The remaining sections describe each of the configuration options in detail; the following list provides links to each section:
 
 * [`access_token`](#access_token)
 * [`busy_only`](#busy_only)
@@ -139,17 +143,53 @@ Pi Remind requires a couple of settings in order to be able to communicate with 
 
 ### `access_token`
 
+The Particle Cloud uses an Access Token to grant access to REST API calls; this is described in detail in [Authentication](https://docs.particle.io/tutorials/device-cloud/authentication/). So, with that in mind, you'll need to provide Pi Remind with an access token for your particle account:
 
+```json
+"access_token": "",
+```
 
-Chislic beef turkey, biltong ham venison brisket beef ribs picanha alcatra leberkas shank jerky. Ribeye tongue pork bacon buffalo salami biltong doner pancetta, beef ribs pork chop turkey chuck t-bone. T-bone kielbasa beef sausage fatback. Spare ribs porchetta swine jowl alcatra turkey. Beef ribs tenderloin landjaeger meatloaf, ham beef ribeye sausage bresaola spare ribs buffalo alcatra chislic turkey.
+You used to be able to obtain the access token from the Particle developer portal, but that option no longer appears. I think perhaps its because you can now have multiple access tokens, which didn't use to be the case.  Where you used to be able to access the Access Token now has the following text:
+
+> To create an access token for use with the [Particle API](https://docs.particle.io/reference/device-cloud/api/), install the [Particle CLI](https://docs.particle.io/tutorials/developer-tools/cli) and use the [token create command](https://docs.particle.io/reference/developer-tools/cli/#particle-token-create).
+
+Follow those instructions to obtain an access token and add it to the configuration file, replacing `YOUR-PARTICLE-ACCESS-TOKEN` below with your account's Access Token.
+
+```json
+"access_token": "YOUR-PARTICLE-ACCESS-TOKEN",
+```
 
 ### `device_id`
 
-Chislic beef turkey, biltong ham venison brisket beef ribs picanha alcatra leberkas shank jerky. Ribeye tongue pork bacon buffalo salami biltong doner pancetta, beef ribs pork chop turkey chuck t-bone. T-bone kielbasa beef sausage fatback. Spare ribs porchetta swine jowl alcatra turkey. Beef ribs tenderloin landjaeger meatloaf, ham beef ribeye sausage bresaola spare ribs buffalo alcatra chislic turkey.
+The Particle Cloud interacts with a specific device using its device ID. When an app makes a call to the API, it passes in the device ID for the target device and the method name to execute on the device. For that reason, Pi Remind needs the device ID for the Particle device running the Remote Notify. To obtain the device ID, login to the Particle Console, select the devices tab, and copy the device ID from the page. An example device is shown in the following figure.
+
+![Particle Cloud](https://github.com/johnwargo/pi-remind-hd-notify/blob/master/images/particle-cloud.png)
+
+> **Note:** Your Device ID won't be a readable string, I just replaced my device ID with the string so you could see what it looked like
+
+```json
+ "device_id": "YOUR-PARTICLE-DEVICE-ID",
+```
 
 ### `use_working_hours`
 
-Chislic beef turkey, biltong ham venison brisket beef ribs picanha alcatra leberkas shank jerky. Ribeye tongue pork bacon buffalo salami biltong doner pancetta, beef ribs pork chop turkey chuck t-bone. T-bone kielbasa beef sausage fatback. Spare ribs porchetta swine jowl alcatra turkey. Beef ribs tenderloin landjaeger meatloaf, ham beef ribeye sausage bresaola spare ribs buffalo alcatra chislic turkey.
+> **Note:** Working Hours is an experimental feature (which means I've not completed coding it yet). It doesn't work, so don't try it. Actually, it does work - you can enable it and when it's enabled the LED on the Remote Notify device will turn off instead of turning Green when there's no active appointment. What doesn't work is checking the current appointment against working hours
+
+To keep the Remote Notify LED from staying on all day, I added a working hours option which, when enabled, turns the LED off during non-working hours. However, if you have an appointment during non-working hours, the LED will turn on (Red or Yellow) depending on your meeting status. 
+
+To enable working hours, set the value to `true` as shown below:
+
+```json
+"use_working_hours": true,
+```
+
+To disable it, set the value to `false` as shown below.
+
+```json
+"use_working_hours": false,
+```
+
+This feature works with the `work_start` and `work_end` configuration settings described below. If you enable working hours, you must populate those configuration variables with your work start and work end times.
 
 ### `work_start`
 
