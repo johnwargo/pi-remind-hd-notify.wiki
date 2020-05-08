@@ -161,15 +161,17 @@ Follow those instructions to obtain an access token and add it to the configurat
 
 ### `device_id`
 
-The Particle Cloud interacts with a specific device using its device ID. When an app makes a call to the API, it passes in the device ID for the target device and the method name to execute on the device. For that reason, Pi Remind needs the device ID for the Particle device running the Remote Notify. To obtain the device ID, login to the Particle Console, select the devices tab, and copy the device ID from the page. An example device is shown in the following figure.
+The Particle Cloud interacts with a specific device using its device ID. When an app makes a call to the API, it passes in the device ID for the target device and the method name to execute on the device. For that reason, Pi Remind needs the device ID for the Particle device running the Remote Notify. 
+
+To obtain the device ID, login to the Particle Console, select the devices tab, and copy the device ID from the page. An example device is shown in the following figure. Populate the `device_id` configuration value with the copied value as shown in the following example:
+
+```json
+"device_id": "YOUR-PARTICLE-DEVICE-ID",
+```
 
 ![Particle Cloud](https://github.com/johnwargo/pi-remind-hd-notify/blob/master/images/particle-cloud.png)
 
-> **Note:** Your Device ID won't be a readable string, I just replaced my device ID with the string so you could see what it looked like
-
-```json
- "device_id": "YOUR-PARTICLE-DEVICE-ID",
-```
+> **Note:** Your Device ID won't be a readable string, I just replaced my device ID with the string so you could see what it looked like. 
 
 ### `use_working_hours`
 
@@ -193,11 +195,27 @@ This feature works with the `work_start` and `work_end` configuration settings d
 
 ### `work_start`
 
-Chislic beef turkey, biltong ham venison brisket beef ribs picanha alcatra leberkas shank jerky. Ribeye tongue pork bacon buffalo salami biltong doner pancetta, beef ribs pork chop turkey chuck t-bone. T-bone kielbasa beef sausage fatback. Spare ribs porchetta swine jowl alcatra turkey. Beef ribs tenderloin landjaeger meatloaf, ham beef ribeye sausage bresaola spare ribs buffalo alcatra chislic turkey.
+When you enable working hours, you must also tell Pi Remind when work hours begin using the `work_start` configuration value:
+
+```json
+"work_start": "8:00",
+```
+
+`work_start` uses the `hour:minute` format in military (sometimes called European) time.  The example above shows a start time of 8:00 AM. If your work hours started at 1:00 PM, then you'd use the following
+
+```json
+"work_start": "13:00",
+```
 
 ### `work_end`
 
-Chislic beef turkey, biltong ham venison brisket beef ribs picanha alcatra leberkas shank jerky. Ribeye tongue pork bacon buffalo salami biltong doner pancetta, beef ribs pork chop turkey chuck t-bone. T-bone kielbasa beef sausage fatback. Spare ribs porchetta swine jowl alcatra turkey. Beef ribs tenderloin landjaeger meatloaf, ham beef ribeye sausage bresaola spare ribs buffalo alcatra chislic turkey.
+When you enable working hours, you must also tell Pi Remind when work hours end using the `work_end` configuration value:
+
+```json
+"work_end": "17:30",
+```
+
+`work_end` uses the `hour:minute` format in military (sometimes called European) time.  The example above shows a end time of 5:30 PM 
 
 ## Diagnostics & Troubleshooting
 
