@@ -6,6 +6,8 @@ python ./remind.py
 
 Before the app can access the calendar, you'll need to authorize the app to use the Google Calendar API for your calendar account. When you launch the app for the first time (using the command shown above) the browser will launch and walk you through the process. With that complete, PI Remind should start watching your calendar for events.
 
+**Note:** It often takes the browser a while to open up during the Google Calendar authorization. If the process times-out because of this, simply open the Chromium browser before executing `remind.py`.
+
 ## Starting The Project Application Automatically
 
 There are a few steps you must complete to configure the Raspberry Pi so it executes the the reminder app on startup. You can read more about this here: [Autostart Python App on Raspberry Pi in a Terminal Window](http://johnwargo.com/index.php/microcontrollers-single-board-computers/autostart-python-app-on-raspberry-pi-in-a-terminal-window.html).
