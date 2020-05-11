@@ -29,7 +29,7 @@ sudo nano /etc/xdg/lxsession/LXDE-pi/autostart
 Add the following lines to the end (bottom) of the file:
 
 ```shell
-@lxterminal -e /home/pi/pi-remind-hd/start-remind.sh
+@lxterminal -e /home/pi/pi-remind-hd-notify/start-remind.sh
 ```
 
 To save your changes, press **Ctrl-o** then press the Enter key. Next, press **Ctrl-x** to exit the `nano` application.
