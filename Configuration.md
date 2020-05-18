@@ -32,7 +32,7 @@ With either approach, validate that you now have a file in the `pi-remind-hd-not
 }
 ```
 
-You can leave the file as is if you want, I tried to preload it with the most common options. 
+You can leave the file as is if you want, I tried to preload it with the most common options.
 
 > **Note:** On startup, the Pi Remind app validates that the config file contains all of the configuration properties shown above, so please don't remove any from the file.
 
@@ -126,7 +126,7 @@ If you want to be reminded only for appointments that have a reminder set, confi
 
 ## Remote Notify Settings
 
-The biggest change for this version of the Pi Remind project comes from enabling support for the Remote Notify device from [Fumbly Stuff](https://fumblystuff.com). 
+The biggest change for this version of the Pi Remind project comes from enabling support for the Remote Notify device from [Fumbly Stuff](https://fumblystuff.com).
 
 The microcontroller in Remote Notify is a [Particle Photon](https://www.particle.io/), an Arduino-compatible device that includes a cloud service that enables applications like the Pi Remind to remotely execute code on the device. In this case, that code sets the color for an illuminated LED on the device - Red for busy, Yellow for Tentative, and Green for free.
 
@@ -179,7 +179,7 @@ Follow those instructions to obtain an access token and add it to the configurat
 
 ### `device_id`
 
-The Particle Cloud interacts with a specific device using its device ID. When an app makes a call to the API, it passes in the device ID for the target device and the method name to execute on the device. For that reason, Pi Remind needs the device ID for the Particle device running the Remote Notify. 
+The Particle Cloud interacts with a specific device using its device ID. When an app makes a call to the API, it passes in the device ID for the target device and the method name to execute on the device. For that reason, Pi Remind needs the device ID for the Particle device running the Remote Notify.
 
 To obtain the device ID, login to the Particle Console, select the devices tab, and copy the device ID from the page. An example device is shown in the following figure. Populate the `device_id` configuration value with the copied value as shown in the following example:
 
@@ -189,13 +189,13 @@ To obtain the device ID, login to the Particle Console, select the devices tab, 
 
 ![Particle Cloud](https://github.com/johnwargo/pi-remind-hd-notify/blob/master/images/particle-cloud.png)
 
-> **Note:** Your Device ID won't be a readable string, I just replaced my device ID with the string so you could see what it looked like. 
+> **Note:** Your Device ID won't be a readable string, I just replaced my device ID with the string so you could see what it looked like.
 
 ### `use_working_hours`
 
 > **Note:** Working Hours is an experimental feature (which means I've not completed coding it yet). It doesn't work, so don't try it. Actually, it does work - you can enable it and when it's enabled the LED on the Remote Notify device will turn off instead of turning Green when there's no active appointment. What doesn't work is checking the current appointment against working hours
 
-To keep the Remote Notify LED from staying on all day, I added a working hours option which, when enabled, turns the LED off during non-working hours. However, if you have an appointment during non-working hours, the LED will turn on (Red or Yellow) depending on your meeting status. 
+To keep the Remote Notify LED from staying on all day, I added a working hours option which, when enabled, turns the LED off during non-working hours. However, if you have an appointment during non-working hours, the LED will turn on (Red or Yellow) depending on your meeting status.
 
 To enable working hours, set the value to `true` as shown below:
 
@@ -233,7 +233,7 @@ When you enable working hours, you must also tell Pi Remind when work hours end 
 "work_end": "17:30",
 ```
 
-`work_end` uses the `hour:minute` format in military (sometimes called European) time.  The example above shows a end time of 5:30 PM 
+`work_end` uses the `hour:minute` format in military (sometimes called European) time.  The example above shows a end time of 5:30 PM
 
 ## Diagnostics & Troubleshooting
 
@@ -241,7 +241,7 @@ With computer software and hardware, things don't always go as planned. To help 
 
 ### `debug_mode`
 
-Enabling debug mode turns on additional output from the application. Most any time the application does anything or makes a decision, I've added code to write information about the event to the console but only when debug mode is enabled. 
+Enabling debug mode turns on additional output from the application. Most any time the application does anything or makes a decision, I've added code to write information about the event to the console but only when debug mode is enabled.
 
 To enable debug mode, use the following:
 
@@ -255,9 +255,9 @@ And, unsurprisingly, to disable debug mode, use the following:
 "debug_mode": false,
 ```
 
-You can turn this on and let it run all the time if you want, it doesn't impact performance much. 
+You can turn this on and let it run all the time if you want, it doesn't impact performance much.
 
-One of the side benefits of enabling this is that the Google Calendar Python libraries use the same logging module, so when you enable debug mode, you'll see additional output from the Google Calendar libraries as well. 
+One of the side benefits of enabling this is that the Google Calendar Python libraries use the same logging module, so when you enable debug mode, you'll see additional output from the Google Calendar libraries as well.
 
 ### `use_reboot_counter`
 
@@ -285,6 +285,6 @@ The reboot counter limit tells the Pi Remind application how many times to retry
 "reboot_counter_limit": 10,
 ```
 
-With this in place, the device will try 10 times to connect to Google Calendar before rebooting.  You can increase or decrease that limit as needed for your environment, but 10 seems like a good number to me. 
+With this in place, the device will try 10 times to connect to Google Calendar before rebooting.  You can increase or decrease that limit as needed for your environment, but 10 seems like a good number to me.
 
 Pi Remind checks a user's Google Calendar every minute, so a reboot counter limit of 10 means the device will attempt to reconnect for 10 minutes before rebooting the Raspberry Pi.
