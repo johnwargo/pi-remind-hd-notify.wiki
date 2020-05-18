@@ -21,6 +21,7 @@ With either approach, validate that you now have a file in the `pi-remind-hd-not
   "device_id": "YOUR_PARTICLE_DEVICE_ID",
   "debug_mode": false,
   "display_meeting_summary": true,
+  "ignore_in_summary": [],
   "reminder_only": false,
   "use_reboot_counter": true,
   "reboot_counter_limit": 10,
@@ -42,6 +43,7 @@ The remaining sections describe each of the configuration options in detail; the
 * [`device_id`](#device_id)
 * [`debug_mode`](#debug_mode)
 * [`display_meeting_summary`](#display_meeting_summary),
+* [`ignore_in_summary`](#ignore_in_summary)
 * [`reminder_only`](#reminder_only)
 * [`use_reboot_counter`](#use_reboot_counter)
 * [`reboot_counter_limit`](#reboot_counter_limit)
@@ -88,6 +90,24 @@ If you have confidential appointments and don't want nearby eyes seeing who you'
 
 With this configuration, Pi Remind will use the LEDs to flash a reminder for upcoming appointments, but won't display meeting subjects.
 
+### `ignore_in_summary`
+
+If you're like me, you block time off on your calendar for focus time. There are also plugins for Google Calendar that automatically create events you may not want to be reminded about. With those scenarios in mind, I added the `ignore_in_summary` configuration option. It's an array you'll populate with string values you want Pi Remind to look for in your calendar entries. If it finds any of them, it will skip the event (from a notification standpoint).
+
+> **Note:** Pi Remind does a lower case comparison of these values against your calendar entry summaries (converting the event summary to lower case). You must only populate the `ignore_in_summary` array with lower case values, otherwise you'll never get a match.
+
+Here's a sample entry from my configuration:
+
+```json
+"ignore_in_summary": ["[block]", "(via clockwise)", "[wife]", "[son]", "[daughter]"],
+```
+
+Let me walk you through the options:
+
+* For my calendar, I add [block] to all the events that are just blocked to hide the time from others.
+* My manager uses [Clockwise](https://www.getclockwise.com/) to move appointments around to open spots. One of the features of Clockwise is that you can use it to block time to give you a certain amount of focus time every week. Clockwise adds `(via clockwise)` to every blocked slot, so adding this to the array is an easy way to tell Pi Remind to ignore those events.
+* I often have appointments on my calendar for events for other members of my family. If I'm not going to attend the event, I add those bracketed entries `"[wife]", "[son]", "[daughter]"` to the entries (based on which person it is). No, I don't use `wife` to refer to my Wife, I use her real name in the entries, but I didn't want you to know her name.
+
 ### `reminder_only`
 
 Another way some people manage their calendars is to set reminders for appointments they want to attend, and no reminder for unimportant or tentative meetings.  By default, Pi Remind notifies you of all appointments through this configuration setting:
@@ -111,8 +131,6 @@ The biggest change for this version of the Pi Remind project comes from enabling
 The microcontroller in Remote Notify is a [Particle Photon](https://www.particle.io/), an Arduino-compatible device that includes a cloud service that enables applications like the Pi Remind to remotely execute code on the device. In this case, that code sets the color for an illuminated LED on the device - Red for busy, Yellow for Tentative, and Green for free.
 
 The settings described in this section describe how to configure Pi Remind to work with the device.
-
-> **Note:** As I write this, the Remote Notify device is still under development. Check the company web site for availability. 
 
 ```json
 {
