@@ -34,8 +34,6 @@ With either approach, validate that you now have a file in the `pi-remind-hd-not
 
 You can leave the file as is if you want, I tried to preload it with the most common options.
 
-> **Note:** On startup, the Pi Remind app validates that the config file contains all of the configuration properties shown above, so please don't remove any from the file.
-
 The remaining sections describe each of the configuration options in detail; the following list provides links to each section:
 
 * [`access_token`](#access_token)
