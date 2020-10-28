@@ -32,6 +32,6 @@ Insert the memory card in the Raspberry Pi and power it up. When the Pi boots up
 
 When the setup process completes, you must change the Pi's hardware configuration so it can talk to the Unicorn HAT HD using the SPI protocol. Open the Pi menu (located in the upper-left corner of the screen), select **Preferences**, then **Raspberry Pi Configuration**. In the application that opens, select the **Interfaces** tab, then enable the **SPI** option as shown in the following figure:
 
-![Raspberry Pi Configuration Utility](https://github.com/johnwargo/pi-remind-hd-notify/blob/master/images/reapberry-pi-configuration.png)
+![Raspberry Pi Configuration](https://github.com/johnwargo/pi-remind-hd-notify/blob/main/images/reapberry-pi-configuration.png)
 
 Click the **OK** button to save your changes.  You should **not** have to reboot your Pi after completing this step, but who knows.
